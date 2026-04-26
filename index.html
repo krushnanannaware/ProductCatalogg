@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProductCatalog — Dashboard</title>
+  <meta name="description" content="Premium product catalog management with real-time search, filters, admin panel and MongoDB-powered analytics." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── Server Alert Banner (injected by JS if server is down) ── -->
+
+  <!-- ── Auth Screen ── -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-blur b1"></div>
+    <div class="auth-bg-blur b2"></div>
+    <div class="auth-bg-blur b3"></div>
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon-wrap">
+          <span class="auth-logo-icon">📦</span>
+        </div>
+        <h1>ProductCatalog</h1>
+        <p>MongoDB-powered product management</p>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="Auth.switchTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-register" onclick="Auth.switchTab('register')">Register</button>
+      </div>
+      <div id="auth-form-container"></div>
+      <div class="auth-footer">
+        <span class="auth-footer-dot"></span>
+        <span>Secured with JWT · MongoDB · Express</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main App ── -->
+  <div id="app" class="app hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">📦</div>
+        <div>
+          <div class="sidebar-logo-title">ProductCatalog</div>
+          <div class="sidebar-logo-sub">API Dashboard</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer" id="sidebar-footer"></div>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-wrap">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <div class="topbar-title" id="topbar-title">Products</div>
+        </div>
+        <div class="topbar-right" id="topbar-right"></div>
+      </header>
+      <main class="view" id="view"></main>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts"></div>
+
+  
+  <!-- Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="App.closeModal(event)">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <!-- Scripts — order matters -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/analytics.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
